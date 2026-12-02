@@ -13,7 +13,6 @@
   <style>
     :root {
       --red: #ed101b;
-      --red-dark: #8e0008;
       --white: #fff;
     }
 
@@ -29,7 +28,6 @@
       overflow-x: hidden;
     }
 
-    /* Full-page cinematic poster background */
     .background-show {
       position: fixed;
       inset: 0;
@@ -51,15 +49,15 @@
       filter: saturate(1.12);
     }
 
-    .background-show img:nth-child(1)  { animation-delay: 0s; }
-    .background-show img:nth-child(2)  { animation-delay: 10s; }
-    .background-show img:nth-child(3)  { animation-delay: 20s; }
-    .background-show img:nth-child(4)  { animation-delay: 30s; }
-    .background-show img:nth-child(5)  { animation-delay: 40s; }
-    .background-show img:nth-child(6)  { animation-delay: 50s; }
-    .background-show img:nth-child(7)  { animation-delay: 60s; }
-    .background-show img:nth-child(8)  { animation-delay: 70s; }
-    .background-show img:nth-child(9)  { animation-delay: 80s; }
+    .background-show img:nth-child(1) { animation-delay: 0s; }
+    .background-show img:nth-child(2) { animation-delay: 10s; }
+    .background-show img:nth-child(3) { animation-delay: 20s; }
+    .background-show img:nth-child(4) { animation-delay: 30s; }
+    .background-show img:nth-child(5) { animation-delay: 40s; }
+    .background-show img:nth-child(6) { animation-delay: 50s; }
+    .background-show img:nth-child(7) { animation-delay: 60s; }
+    .background-show img:nth-child(8) { animation-delay: 70s; }
+    .background-show img:nth-child(9) { animation-delay: 80s; }
     .background-show img:nth-child(10) { animation-delay: 90s; }
 
     .background-overlay {
@@ -67,7 +65,7 @@
       inset: 0;
       z-index: -2;
       background:
-        radial-gradient(ellipse at 50% 35%, rgba(100, 0, 0, .22), transparent 60%),
+        radial-gradient(ellipse at 50% 35%, rgba(100,0,0,.22), transparent 60%),
         linear-gradient(180deg, rgba(8,0,0,.72), rgba(15,0,0,.84) 48%, rgba(0,0,0,.94));
       pointer-events: none;
     }
@@ -153,7 +151,6 @@
       animation: titleIn 1s cubic-bezier(.2,.8,.2,1) both;
     }
 
-    /* Main install button — kept as the main call-to-action */
     .install-btn {
       position: relative;
       display: flex;
@@ -199,7 +196,6 @@
 
     .install-btn:active { transform: scale(.98); }
 
-    /* Poster slider immediately below the install button */
     .poster-section {
       width: calc(100% + 40px);
       margin: 28px -20px 0;
@@ -275,7 +271,71 @@
       pointer-events: none;
     }
 
-    .poster:hover img { transform: scale(1.08); filter: brightness(1.12); }
+    .poster:hover img {
+      transform: scale(1.08);
+      filter: brightness(1.12);
+    }
+
+    /* Social buttons */
+    .social-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      width: 100%;
+      margin-top: 12px;
+      animation: fadeUp 1s .6s both;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 57px;
+      padding: 13px 18px;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 999px;
+      color: #fff;
+      text-decoration: none;
+      font: 800 .9rem "Montserrat", sans-serif;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    /* Telegram blue */
+    .telegram-btn {
+      background: linear-gradient(110deg, #0077c8, #29a9eb);
+      box-shadow: 0 9px 25px rgba(0,136,204,.35);
+    }
+
+    .telegram-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 13px 32px rgba(0,136,204,.55);
+    }
+
+    /* WhatsApp green */
+    .whatsapp-btn {
+      background: linear-gradient(110deg, #128c45, #25d366);
+      box-shadow: 0 9px 25px rgba(37,211,102,.30);
+    }
+
+    .whatsapp-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 13px 32px rgba(37,211,102,.50);
+    }
+
+    .social-btn:active {
+      transform: scale(.97);
+    }
+
+    .social-btn svg {
+      width: 27px;
+      height: 27px;
+      flex-shrink: 0;
+      display: block;
+    }
 
     .tagline-container {
       display: flex;
@@ -351,8 +411,12 @@
     }
 
     @keyframes buttonGlow {
-      0%, 100% { box-shadow: 0 12px 32px rgba(255,0,20,.32), inset 0 2px 5px rgba(255,255,255,.25); }
-      50% { box-shadow: 0 12px 44px rgba(255,0,20,.62), inset 0 2px 8px rgba(255,255,255,.4); }
+      0%, 100% {
+        box-shadow: 0 12px 32px rgba(255,0,20,.32), inset 0 2px 5px rgba(255,255,255,.25);
+      }
+      50% {
+        box-shadow: 0 12px 44px rgba(255,0,20,.62), inset 0 2px 8px rgba(255,255,255,.4);
+      }
     }
 
     @keyframes buttonShine {
@@ -367,6 +431,7 @@
 
     @media (max-width: 520px) {
       .page { display: block; padding: 0; }
+
       .mobile-frame {
         min-height: 100vh;
         min-height: 100svh;
@@ -375,6 +440,7 @@
         border-radius: 0;
         box-shadow: none;
       }
+
       .content { padding: max(54px, 8vh) 20px 34px; }
       .poster { flex-basis: 118px; height: 172px; }
       .poster-track { gap: 11px; }
@@ -388,12 +454,14 @@
         scroll-behavior: auto !important;
         transition-duration: .01ms !important;
       }
+
       .background-show img:first-child { opacity: .5; }
     }
   </style>
 </head>
+
 <body>
-  <!-- Keep 1.jpeg to 10.jpeg in the same GitHub folder as index.html -->
+
   <div class="background-show" aria-hidden="true">
     <img src="1.jpeg" alt="">
     <img src="2.jpeg" alt="">
@@ -406,82 +474,144 @@
     <img src="9.jpeg" alt="">
     <img src="10.jpeg" alt="">
   </div>
+
   <div class="background-overlay" aria-hidden="true"></div>
 
   <main class="page">
     <section class="mobile-frame">
+
       <div class="content">
-        <div class="eyebrow"><span class="live-dot"></span> Your Entertainment Destination</div>
+
+        <div class="eyebrow">
+          <span class="live-dot"></span>
+          Your Entertainment Destination
+        </div>
+
         <h1>Movies Hub</h1>
 
-        <!-- Play Store button kept in the same place and with the same label -->
+        <!-- Play Store Button -->
         <a class="install-btn"
            href="https://play.google.com/store/apps/details?id=com.allmovieshub"
            onclick="openAppStore(event)">
-          <span>Install Now On Google Play Store</span>
+          <span>Install Now On Play Store</span>
         </a>
 
-        <!-- Auto-moving posters start directly below the button -->
+        <!-- Featured Posters -->
         <section class="poster-section" aria-label="Featured movie posters">
+
           <div class="section-heading">
             <span>Featured Posters</span>
             <small>A WORLD OF ENTERTAINMENT</small>
           </div>
+
           <div class="poster-window">
             <div class="poster-track">
-              <!-- First set -->
-              <div class="poster"><img src="1.jpeg" alt="Featured poster 1" loading="eager"></div>
-              <div class="poster"><img src="2.jpeg" alt="Featured poster 2" loading="eager"></div>
-              <div class="poster"><img src="3.jpeg" alt="Featured poster 3" loading="lazy"></div>
-              <div class="poster"><img src="4.jpeg" alt="Featured poster 4" loading="lazy"></div>
-              <div class="poster"><img src="5.jpeg" alt="Featured poster 5" loading="lazy"></div>
-              <div class="poster"><img src="6.jpeg" alt="Featured poster 6" loading="lazy"></div>
-              <div class="poster"><img src="7.jpeg" alt="Featured poster 7" loading="lazy"></div>
-              <div class="poster"><img src="8.jpeg" alt="Featured poster 8" loading="lazy"></div>
-              <div class="poster"><img src="9.jpeg" alt="Featured poster 9" loading="lazy"></div>
-              <div class="poster"><img src="10.jpeg" alt="Featured poster 10" loading="lazy"></div>
 
-              <!-- Duplicate set makes the auto-scroll loop seamless -->
-              <div class="poster" aria-hidden="true"><img src="1.jpeg" alt="" loading="lazy"></div>
-              <div class="poster" aria-hidden="true"><img src="2.jpeg" alt="" loading="lazy"></div>
-              <div class="poster" aria-hidden="true"><img src="3.jpeg" alt="" loading="lazy"></div>
-              <div class="poster" aria-hidden="true"><img src="4.jpeg" alt="" loading="lazy"></div>
-              <div class="poster" aria-hidden="true"><img src="5.jpeg" alt="" loading="lazy"></div>
-              <div class="poster" aria-hidden="true"><img src="6.jpeg" alt="" loading="lazy"></div>
-              <div class="poster" aria-hidden="true"><img src="7.jpeg" alt="" loading="lazy"></div>
-              <div class="poster" aria-hidden="true"><img src="8.jpeg" alt="" loading="lazy"></div>
-              <div class="poster" aria-hidden="true"><img src="9.jpeg" alt="" loading="lazy"></div>
-              <div class="poster" aria-hidden="true"><img src="10.jpeg" alt="" loading="lazy"></div>
+              <div class="poster"><img src="1.jpeg" alt="Featured poster 1"></div>
+              <div class="poster"><img src="2.jpeg" alt="Featured poster 2"></div>
+              <div class="poster"><img src="3.jpeg" alt="Featured poster 3"></div>
+              <div class="poster"><img src="4.jpeg" alt="Featured poster 4"></div>
+              <div class="poster"><img src="5.jpeg" alt="Featured poster 5"></div>
+              <div class="poster"><img src="6.jpeg" alt="Featured poster 6"></div>
+              <div class="poster"><img src="7.jpeg" alt="Featured poster 7"></div>
+              <div class="poster"><img src="8.jpeg" alt="Featured poster 8"></div>
+              <div class="poster"><img src="9.jpeg" alt="Featured poster 9"></div>
+              <div class="poster"><img src="10.jpeg" alt="Featured poster 10"></div>
+
+              <!-- Duplicate set for seamless animation -->
+              <div class="poster" aria-hidden="true"><img src="1.jpeg" alt=""></div>
+              <div class="poster" aria-hidden="true"><img src="2.jpeg" alt=""></div>
+              <div class="poster" aria-hidden="true"><img src="3.jpeg" alt=""></div>
+              <div class="poster" aria-hidden="true"><img src="4.jpeg" alt=""></div>
+              <div class="poster" aria-hidden="true"><img src="5.jpeg" alt=""></div>
+              <div class="poster" aria-hidden="true"><img src="6.jpeg" alt=""></div>
+              <div class="poster" aria-hidden="true"><img src="7.jpeg" alt=""></div>
+              <div class="poster" aria-hidden="true"><img src="8.jpeg" alt=""></div>
+              <div class="poster" aria-hidden="true"><img src="9.jpeg" alt=""></div>
+              <div class="poster" aria-hidden="true"><img src="10.jpeg" alt=""></div>
+
             </div>
           </div>
         </section>
 
-        <div class="tagline-container">
-          <p class="tagline">
-            <strong>Discover Latest Movies In 4K, Web Series No Ads &amp; Anime in One Place</strong>
-          </p>
-          <p class="tagline">Fast, Smooth &amp; Ultimate Entertainment Experience</p>
-          <div class="trust-row">
-            <span class="trust-chip">NO SIGN No Ads</span>
-            <span class="trust-chip">No ADS </span>
-            <span class="trust-chip">⭐ 50K+ Downloads</span>
-            <span class="trust-chip">🔒 Safe Experience</span>
-            <span class="trust-chip">▶ Available on Play Store And All App Stores</span>
-          </div>
+        <!-- Telegram and WhatsApp Buttons -->
+        <div class="social-buttons">
+
+          <!-- Telegram Button with SVG Logo -->
+          <a class="social-btn telegram-btn"
+             href="https://t.me/All_Movies_Hdhub"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            <svg viewBox="0 0 24 24" fill="none"
+                 xmlns="http://www.w3.org/2000/svg"
+                 aria-hidden="true">
+              <path d="M21.5 3.5L18.3 20.1C18.06 21.27 17.37 21.56 16.39 21.01L11.05 17.07L8.47 19.55C8.18 19.84 7.94 20.08 7.38 20.08L7.76 14.64L17.66 5.7C18.09 5.32 17.57 5.11 17 5.49L4.76 13.2L-.51 11.55C-1.66 11.19 -1.68 10.4 -.27 9.84L20.35 1.89C21.31 1.54 22.15 2.13 21.5 3.5Z"
+                    fill="white"
+                    transform="translate(1 0)"/>
+            </svg>
+
+            <span>Telegram Join</span>
+          </a>
+
+          <!-- WhatsApp Button with SVG Logo -->
+          <a class="social-btn whatsapp-btn"
+             href="https://whatsapp.com/channel/0029VbCtKRXJENy40dmAs32R"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            <svg viewBox="0 0 24 24"
+                 xmlns="http://www.w3.org/2000/svg"
+                 aria-hidden="true">
+
+              <path fill="white"
+                    d="M12.04 2C6.51 2 2.01 6.5 2.01 12.03c0 1.77.46 3.5 1.34 5.03L2 22l5.07-1.33a10 10 0 0 0 4.97 1.31h.01c5.53 0 10.03-4.5 10.03-10.03A9.97 9.97 0 0 0 12.04 2zm0 18.28h-.01c-1.53 0-3.03-.41-4.34-1.18l-.31-.18-3.01.79.8-2.93-.2-.31a8.27 8.27 0 0 1-1.27-4.44c0-4.6 3.74-8.34 8.35-8.34a8.28 8.28 0 0 1 5.9 2.45 8.3 8.3 0 0 1 2.44 5.9c0 4.6-3.74 8.34-8.35 8.34zm4.58-6.25c-.25-.13-1.48-.73-1.71-.81-.23-.08-.4-.13-.57.13-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.25-1.49-1.4-1.74-.14-.25-.02-.38.11-.51.12-.11.25-.3.38-.45.13-.15.17-.25.25-.42.08-.17.04-.32-.02-.45-.07-.13-.57-1.37-.78-1.87-.2-.49-.41-.42-.57-.43h-.49c-.17 0-.45.06-.68.32-.23.25-.88.86-.88 2.1 0 1.23.9 2.42 1.03 2.59.12.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.48-.61 1.69-1.2.21-.59.21-1.1.15-1.2-.07-.11-.23-.17-.48-.3z"/>
+            </svg>
+
+            <span>WhatsApp Channel</span>
+          </a>
+
         </div>
 
-        <p class="footer-note">MOVIES HUB · ENTERTAINMENT STARTS HERE</p>
+        <!-- Description -->
+        <div class="tagline-container">
+
+          <p class="tagline">
+            <strong>Stream Your Favorite Premium Movies &amp; Web Series in Ultra-HD!</strong>
+          </p>
+
+          <p class="tagline">
+            Discover Latest Movies In 4K, Web Series &amp; Anime in One Place
+          </p>
+
+          <p class="tagline">
+            Fast, Smooth &amp; Ultimate Entertainment Experience
+          </p>
+
+          <div class="trust-row">
+            <span class="trust-chip">⭐ 1K+ Downloads</span>
+            <span class="trust-chip">🔒 Safe Experience</span>
+            <span class="trust-chip">▶ Available on Play Store</span>
+          </div>
+
+        </div>
+
+        <p class="footer-note">
+          MOVIES HUB · ENTERTAINMENT STARTS HERE
+        </p>
+
       </div>
     </section>
   </main>
 
   <script>
     function openAppStore(event) {
-      // Open the Play Store app on Android, with a web fallback.
       event.preventDefault();
 
       const packageId = "com.allmovieshub";
-      const webUrl = "https://play.google.com/store/apps/details?id=" + packageId;
+      const webUrl =
+        "https://play.google.com/store/apps/details?id=" + packageId;
+
       const isAndroid = /Android/i.test(navigator.userAgent);
 
       if (isAndroid) {
@@ -489,14 +619,15 @@
           "intent://details?id=" + packageId +
           "#Intent;scheme=market;package=com.android.vending;end";
 
-        // If the Play Store app cannot open, continue to the web listing.
         window.setTimeout(function () {
           window.location.href = webUrl;
         }, 1200);
+
       } else {
         window.open(webUrl, "_blank", "noopener");
       }
     }
   </script>
+
 </body>
 </html>
